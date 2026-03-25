@@ -89,9 +89,7 @@ body{background:var(--pkp);color:var(--td);font-family:'Noto Serif SC',serif;ove
 .c-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--pk),var(--pkm));display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 1.5rem;box-shadow:0 8px 25px rgba(199,91,138,.35);}
 .c-name{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--td);margin-bottom:.3rem;}
 .c-desc{font-size:.82rem;color:var(--tl);margin-bottom:2rem;letter-spacing:.08em;}
-.wechat-btn{display:inline-flex;align-items:center;gap:.7rem;background:linear-gradient(135deg,var(--pk),var(--pkm));color:#fff;padding:.9rem 2rem;border-radius:100px;font-size:.92rem;letter-spacing:.08em;box-shadow:0 8px 25px rgba(199,91,138,.4);cursor:pointer;transition:transform .2s,box-shadow .2s;border:none;}
-.wechat-btn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(199,91,138,.5);}
-.copy-tip{margin-top:.7rem;font-size:.7rem;color:var(--tl);letter-spacing:.06em;}
+
 
 footer{text-align:center;padding:2rem;font-size:.72rem;color:var(--tl);letter-spacing:.1em;border-top:1px solid var(--pkl);}
 
@@ -217,10 +215,6 @@ footer{text-align:center;padding:2rem;font-size:.72rem;color:var(--tl);letter-sp
     <div class="c-avatar">🌸</div>
     <div class="c-name">27in.</div>
     <div class="c-desc">罗曼城向导 · 熬夜冠军认证官</div>
-    <button class="wechat-btn" onclick="copyWechat()">
-      <span>💬</span><span>微信：ER_416</span>
-    </button>
-    <div class="copy-tip" id="copyTip">点击复制微信号</div>
   </div>
 </section>
 
@@ -233,7 +227,6 @@ const ne=document.getElementById('notes');
 ['♩','♪','♫','♬','🎵','🎶'].forEach((c,i)=>{for(let j=0;j<2;j++){const n=document.createElement('div');n.className='note';n.textContent=c;n.style.cssText=`left:${Math.random()*100}%;bottom:-5%;--d2:${Math.random()*10+12}s;--dl2:${Math.random()*16}s;font-size:${Math.random()*.8+.8}rem;`;ne.appendChild(n);}});
 const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.12});
 document.querySelectorAll('.fi').forEach(el=>ob.observe(el));
-function copyWechat(){navigator.clipboard.writeText('ER_416').then(()=>{const t=document.getElementById('copyTip');t.textContent='✓ 已复制！';t.style.color='var(--pk)';setTimeout(()=>{t.textContent='点击复制微信号';t.style.color='';},2000);});}
 // 点击子页面入口时保存滚动位置
 document.querySelectorAll('.hobby-entry').forEach(a=>{
   a.addEventListener('click',()=>{
