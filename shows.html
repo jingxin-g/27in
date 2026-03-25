@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>综艺收藏 · 27in.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+:root{--pk:#c75b8a;--pkm:#e891b5;--pkl:#f9d0e4;--pkp:#fdf0f6;--td:#3a2435;--tm:#6b3a56;--tl:#a07090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--pkp);color:var(--td);font-family:'Noto Serif SC',serif;min-height:100vh;}
+
+.nav{position:fixed;top:0;left:0;width:100%;padding:.9rem 2rem;display:flex;align-items:center;gap:1rem;z-index:100;background:rgba(253,240,246,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--pkl);}
+.nav-back{color:var(--pk);text-decoration:none;font-size:.82rem;letter-spacing:.08em;display:flex;align-items:center;gap:.4rem;transition:gap .2s;}
+.nav-back:hover{gap:.7rem;}
+.nav-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--td);}
+
+.page-hero{padding:8rem 2rem 4rem;text-align:center;}
+.lbl{font-size:.68rem;letter-spacing:.35em;color:var(--pk);text-transform:uppercase;margin-bottom:.6rem;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,3.8rem);color:var(--td);margin-bottom:1.2rem;}
+.page-hero p{color:var(--tm);font-size:.88rem;line-height:2.2;max-width:440px;margin:0 auto;}
+
+/* 综艺主分类 */
+.show-tabs{display:flex;justify-content:center;gap:1rem;padding:0 2rem 3rem;flex-wrap:wrap;}
+.show-tab{padding:.55rem 1.5rem;border-radius:100px;font-size:.82rem;cursor:pointer;border:1px solid var(--pkl);background:rgba(255,255,255,.72);color:var(--tm);transition:all .28s;letter-spacing:.06em;font-family:'Noto Serif SC',serif;}
+.show-tab.active,.show-tab:hover{background:var(--pk);border-color:var(--pk);color:#fff;}
+
+.shows-wrap{max-width:960px;margin:0 auto;padding:0 2rem 6rem;}
+
+/* 综艺板块 */
+.show-panel{display:none;}
+.show-panel.active{display:block;}
+
+/* 节目 Banner */
+.show-banner{border-radius:24px;padding:3rem 2.5rem;margin-bottom:2.5rem;position:relative;overflow:hidden;}
+.show-banner::before{content:'';position:absolute;inset:0;opacity:.08;}
+.banner-xiren{background:linear-gradient(135deg,#fce4f0,#f5c8e0);}
+.banner-detective{background:linear-gradient(135deg,#e8e4f8,#d5cff0);}
+.banner-other{background:linear-gradient(135deg,#fdf0e4,#f5e0c8);}
+.banner-emoji{font-size:3.5rem;margin-bottom:1rem;display:block;}
+.banner-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.6rem);color:var(--td);margin-bottom:.5rem;}
+.banner-sub{font-size:.82rem;color:var(--tm);letter-spacing:.1em;margin-bottom:1rem;}
+.banner-desc{font-size:.88rem;color:var(--tm);line-height:2;max-width:520px;}
+.banner-tag{display:inline-block;margin-top:1rem;font-size:.7rem;padding:.28rem .8rem;border-radius:100px;background:var(--pk);color:#fff;letter-spacing:.08em;}
+
+/* CP/嘉宾卡 */
+.section-title{font-size:.7rem;letter-spacing:.28em;color:var(--pk);text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--pkl);}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem;margin-bottom:2.5rem;}
+.cp-card{background:rgba(255,255,255,.75);border:1px solid var(--pkl);border-radius:20px;padding:1.8rem 1.5rem;text-align:center;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+.cp-card:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(199,91,138,.18);}
+.cp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--bar-color,var(--pkm));}
+.cp-emoji{font-size:2.5rem;margin-bottom:.8rem;display:block;}
+.cp-names{font-size:1rem;color:var(--td);font-weight:600;margin-bottom:.3rem;letter-spacing:.04em;}
+.cp-nick{font-size:.75rem;color:var(--pk);margin-bottom:.6rem;letter-spacing:.06em;}
+.cp-desc{font-size:.78rem;color:var(--tl);line-height:1.85;}
+.heart-tag{display:inline-block;margin-top:.7rem;font-size:.65rem;padding:.22rem .7rem;border-radius:100px;background:rgba(199,91,138,.1);color:var(--pk);}
+
+/* 节目介绍卡 */
+.show-info-card{background:rgba(255,255,255,.68);border:1px solid var(--pkl);border-radius:16px;padding:1.8rem;margin-bottom:2rem;}
+.show-info-card h3{font-size:.95rem;color:var(--pk);margin-bottom:.6rem;letter-spacing:.06em;}
+.show-info-card p{font-size:.85rem;color:var(--tm);line-height:2;}
+
+/* 全员上桌 */
+.cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.8rem;margin-bottom:2rem;}
+.cast-chip{background:rgba(255,255,255,.72);border:1px solid var(--pkl);border-radius:12px;padding:.8rem .5rem;text-align:center;font-size:.78rem;color:var(--tm);transition:all .25s;}
+.cast-chip:hover{background:var(--pk);border-color:var(--pk);color:#fff;transform:translateY(-2px);}
+.cast-chip .cc-icon{font-size:1.4rem;margin-bottom:.3rem;display:block;}
+
+.fi{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+@media(max-width:600px){.cp-grid{grid-template-columns:1fr 1fr;}.cast-grid{grid-template-columns:repeat(3,1fr);}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-back" href="index.html">← 返回主页</a>
+  <span style="color:var(--pkl);">|</span>
+  <span class="nav-title">综艺收藏</span>
+</nav>
+
+<div class="page-hero">
+  <p class="lbl fi">Variety Shows · 欢笑</p>
+  <h1 class="fi">笑声是最好的治愈</h1>
+  <p class="fi">那些让我大笑、大哭、大喊的瞬间<br/>都被我收藏在这里了</p>
+</div>
+
+<!-- 主分类 Tab -->
+<div class="show-tabs fi">
+  <button class="show-tab active" onclick="switchShow('xiren',this)">🃏 喜人奇妙夜</button>
+  <button class="show-tab" onclick="switchShow('detective',this)">🔍 明星大侦探</button>
+  <button class="show-tab" onclick="switchShow('other',this)">✨ 其他综艺</button>
+</div>
+
+<div class="shows-wrap">
+
+  <!-- 喜人奇妙夜 -->
+  <div class="show-panel active" id="panel-xiren">
+
+    <div class="show-banner banner-xiren fi">
+      <span class="banner-emoji">🃏</span>
+      <h2 class="banner-title">喜人奇妙夜</h2>
+      <p class="banner-sub">脱口秀 · 喜剧 · 奇妙发生</p>
+      <p class="banner-desc">这档节目让我相信，喜剧是有力量的。在每一个包袱里，藏着对生活最真实的观察。</p>
+      <span class="banner-tag">🩷 最爱</span>
+    </div>
+
+    <div class="section-title fi">💫 最喜欢的搭档</div>
+    <div class="cp-grid fi">
+      <div class="cp-card" style="--bar-color:#f4a0c8;">
+        <span class="cp-emoji">⚡</span>
+        <div class="cp-names">小力士</div>
+        <div class="cp-nick">张呈 & 雷淞然</div>
+        <div class="cp-desc">炸裂的化学反应，每次上台都是惊喜。两个人的默契像是天生的。</div>
+        <span class="heart-tag">🩷 双推</span>
+      </div>
+      <div class="cp-card" style="--bar-color:#a8c8f4;">
+        <span class="cp-emoji">🌙</span>
+        <div class="cp-names">酷酷的天放</div>
+        <div class="cp-nick">酷滕 & 天放</div>
+        <div class="cp-desc">一冷一热，一拳一掌。反差感拉满，笑点全在反应里。</div>
+        <span class="heart-tag">🩷 CP感</span>
+      </div>
+      <div class="cp-card" style="--bar-color:#c4f4a0;">
+        <span class="cp-emoji">🚀</span>
+        <div class="cp-names">外星从</div>
+        <div class="cp-nick">张兴朝 & 李嘉诚</div>
+        <div class="cp-desc">从另一个星球来的喜剧感，总在意想不到的地方给你一击。</div>
+        <span class="heart-tag">🩷 怪怪的爱</span>
+      </div>
+    </div>
+
+    <div class="show-info-card fi">
+      <h3>📝 我的评价</h3>
+      <p>喜人奇妙夜不只是综艺，它是当代喜剧创作者的舞台。看它的时候我会同时大笑和思考，这种感觉很特别。</p>
+    </div>
+
+  </div>
+
+  <!-- 明星大侦探 -->
+  <div class="show-panel" id="panel-detective">
+
+    <div class="show-banner banner-detective fi">
+      <span class="banner-emoji">🔍</span>
+      <h2 class="banner-title">明星大侦探</h2>
+      <p class="banner-sub">推理 · 剧本 · 全员上桌</p>
+      <p class="banner-desc">每一个案件都是一个精心设计的小世界。它让我迷上了推理，也迷上了那群人的互动。</p>
+      <span class="banner-tag">全员上桌 ✨</span>
+    </div>
+
+    <div class="section-title fi">🎭 全员上桌阵容</div>
+    <div class="cast-grid fi">
+      <div class="cast-chip"><span class="cc-icon">🕵️</span>何炅</div>
+      <div class="cast-chip"><span class="cc-icon">🎭</span>撒贝宁</div>
+      <div class="cast-chip"><span class="cc-icon">🌟</span>白鹿</div>
+      <div class="cast-chip"><span class="cc-icon">💫</span>吴磊</div>
+      <div class="cast-chip"><span class="cc-icon">🎬</span>郭麒麟</div>
+      <div class="cast-chip"><span class="cc-icon">🌺</span>张钧甯</div>
+      <div class="cast-chip"><span class="cc-icon">🏆</span>维嘉</div>
+      <div class="cast-chip"><span class="cc-icon">🎯</span>鬼鬼</div>
+      <div class="cast-chip"><span class="cc-icon">⭐</span>更多嘉宾</div>
+    </div>
+
+    <div class="show-info-card fi">
+      <h3>🔎 为什么喜欢大侦探</h3>
+      <p>它让我看到了剧本杀可以有多好玩。沉浸式推理、角色扮演、还有那些被逼急了说漏嘴的瞬间。<br/>逻辑的满足感 + 笑点的炸裂感，这个组合太完美了。</p>
+    </div>
+
+    <div class="section-title fi" style="margin-top:1.5rem;">💡 印象深刻的案件</div>
+    <div class="cp-grid fi">
+      <div class="cp-card" style="--bar-color:#9b8dc8;">
+        <span class="cp-emoji">🏰</span>
+        <div class="cp-names">待补充</div>
+        <div class="cp-nick">最喜欢的某一期</div>
+        <div class="cp-desc">等你告诉我你最难忘的那个案件，我来填上这里</div>
+        <span class="heart-tag">印象最深</span>
+      </div>
+      <div class="cp-card" style="--bar-color:#c8a0d0;">
+        <span class="cp-emoji">🎭</span>
+        <div class="cp-names">待补充</div>
+        <div class="cp-nick">最爱的某一期</div>
+        <div class="cp-desc">每季都有让我反复回看的经典，你最喜欢哪一个？</div>
+        <span class="heart-tag">反复回看</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 其他综艺 -->
+  <div class="show-panel" id="panel-other">
+
+    <div class="show-banner banner-other fi">
+      <span class="banner-emoji">✨</span>
+      <h2 class="banner-title">其他收藏</h2>
+      <p class="banner-sub">随时更新 · 好的都不放过</p>
+      <p class="banner-desc">除了喜人和大侦探，还有很多让我念念不忘的综艺。这个列表会一直更新。</p>
+    </div>
+
+    <div class="section-title fi">📺 收藏列表</div>
+    <div class="cp-grid fi">
+      <div class="cp-card" style="--bar-color:#f4d0a0;">
+        <span class="cp-emoji">➕</span>
+        <div class="cp-names">待补充</div>
+        <div class="cp-nick">你还喜欢什么？</div>
+        <div class="cp-desc">如果你有其他喜欢的综艺，告诉我，我来帮你加上</div>
+        <span class="heart-tag">待更新</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer style="text-align:center;padding:2rem;font-size:.72rem;color:var(--tl);border-top:1px solid var(--pkl);letter-spacing:.1em;">
+  <a href="index.html" style="color:var(--pk);text-decoration:none;">← 返回主页</a> &nbsp;·&nbsp; 27in. &nbsp;·&nbsp; <em>笑声是最好的治愈</em>
+</footer>
+
+<script>
+function switchShow(id,btn){
+  document.querySelectorAll('.show-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.show-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>
+

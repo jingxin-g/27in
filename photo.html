@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>摄影 · 27in.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+:root{--pk:#c75b8a;--pkm:#e891b5;--pkl:#f9d0e4;--pkp:#fdf0f6;--td:#3a2435;--tm:#6b3a56;--tl:#a07090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#1a1015;color:#f0e4ec;font-family:'Noto Serif SC',serif;min-height:100vh;}
+
+.nav{position:fixed;top:0;left:0;width:100%;padding:.9rem 2rem;display:flex;align-items:center;gap:1rem;z-index:100;background:rgba(26,16,21,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(199,91,138,.2);}
+.nav-back{color:var(--pkm);text-decoration:none;font-size:.82rem;letter-spacing:.08em;display:flex;align-items:center;gap:.4rem;transition:gap .2s;}
+.nav-back:hover{gap:.7rem;}
+.nav-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:#f0e4ec;}
+
+.page-hero{padding:8rem 2rem 4rem;text-align:center;background:linear-gradient(to bottom,#1a1015,#241020);}
+.page-hero .lbl{font-size:.68rem;letter-spacing:.35em;color:var(--pkm);text-transform:uppercase;margin-bottom:.6rem;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,4rem);color:#f0e4ec;margin-bottom:1.2rem;font-style:italic;}
+.page-hero p{color:#c4a8bc;font-size:.88rem;line-height:2.2;max-width:440px;margin:0 auto;}
+
+/* 滤镜选择 */
+.filter-bar{display:flex;justify-content:center;gap:.8rem;padding:2rem;flex-wrap:wrap;}
+.f-btn{padding:.4rem 1.1rem;border-radius:100px;font-size:.75rem;cursor:pointer;border:1px solid rgba(199,91,138,.4);background:rgba(199,91,138,.08);color:var(--pkm);transition:all .25s;letter-spacing:.06em;}
+.f-btn.active,.f-btn:hover{background:var(--pk);border-color:var(--pk);color:#fff;}
+
+/* 瀑布流 */
+.gallery{max-width:1100px;margin:0 auto;padding:0 1.5rem 5rem;columns:3;column-gap:1.2rem;}
+@media(max-width:900px){.gallery{columns:2;}}
+@media(max-width:500px){.gallery{columns:1;}}
+
+.photo-item{break-inside:avoid;margin-bottom:1.2rem;position:relative;border-radius:12px;overflow:hidden;cursor:pointer;group:true;}
+.photo-item:hover .photo-overlay{opacity:1;}
+.photo-placeholder{width:100%;background:linear-gradient(135deg,#2d1a28,#3d2235);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;color:rgba(199,91,138,.5);font-size:.72rem;letter-spacing:.06em;border:1px solid rgba(199,91,138,.15);border-radius:12px;transition:border-color .3s;}
+.photo-placeholder:hover{border-color:rgba(199,91,138,.4);}
+.photo-placeholder .ph-icon{font-size:1.8rem;opacity:.5;}
+.photo-placeholder .ph-tag{font-size:.65rem;padding:.25rem .7rem;border-radius:100px;background:rgba(199,91,138,.12);color:var(--pkm);letter-spacing:.08em;}
+.photo-real{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;transition:transform .5s;}
+.photo-item:hover .photo-real{transform:scale(1.04);}
+.photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,10,20,.88) 0%,transparent 55%);opacity:0;transition:opacity .35s;border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;}
+.photo-overlay .p-title{font-size:.82rem;color:#fff;letter-spacing:.06em;margin-bottom:.25rem;}
+.photo-overlay .p-date{font-size:.68rem;color:var(--pkm);}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;background:rgba(10,5,10,.95);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:88vw;max-height:88vh;border-radius:12px;object-fit:contain;}
+#lb-close{position:absolute;top:1.5rem;right:2rem;color:#fff;font-size:1.8rem;cursor:pointer;opacity:.7;transition:opacity .2s;}
+#lb-close:hover{opacity:1;}
+#lb-info{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:#f0e4ec;text-align:center;font-size:.82rem;letter-spacing:.06em;}
+
+/* 待上传提示区 */
+.upload-hint{max-width:600px;margin:0 auto 4rem;text-align:center;padding:3rem 2rem;background:rgba(199,91,138,.06);border:1px dashed rgba(199,91,138,.3);border-radius:20px;color:#c4a8bc;font-size:.82rem;line-height:2.2;}
+.upload-hint .uh-icon{font-size:2.5rem;margin-bottom:1rem;opacity:.6;}
+
+.fi{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-back" href="index.html">← 返回主页</a>
+  <span style="color:rgba(199,91,138,.4);">|</span>
+  <span class="nav-title">摄影</span>
+</nav>
+
+<div class="page-hero">
+  <p class="lbl fi">Photography · 光影</p>
+  <h1 class="fi">用镜头看世界</h1>
+  <p class="fi">光是最温柔的语言<br/>每一张照片，都是我与那一刻的私语</p>
+</div>
+
+<!-- 分类筛选 -->
+<div class="filter-bar fi">
+  <button class="f-btn active" onclick="filterPhoto('all',this)">全部</button>
+  <button class="f-btn" onclick="filterPhoto('landscape',this)">风景</button>
+  <button class="f-btn" onclick="filterPhoto('street',this)">街拍</button>
+  <button class="f-btn" onclick="filterPhoto('travel',this)">旅行</button>
+  <button class="f-btn" onclick="filterPhoto('mood',this)">氛围</button>
+</div>
+
+<!-- 画廊（真实图片） -->
+<div class="gallery" id="gallery">
+
+  <div class="photo-item fi" data-cat="landscape" onclick="openLb(this)">
+    <img class="photo-real" src="images/0b0dccc0b2085b69a23173eb48436e23.jpg" alt="风景"/>
+    <div class="photo-overlay"><div class="p-title">光影一隅</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="mood" onclick="openLb(this)">
+    <img class="photo-real" src="images/320fc2c3c96e1871dc3b572447682a05.jpg" alt="氛围"/>
+    <div class="photo-overlay"><div class="p-title">氛围</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="travel" onclick="openLb(this)">
+    <img class="photo-real" src="images/35ac5e7c4af19378b0314ddf93c646ef.jpg" alt="旅行"/>
+    <div class="photo-overlay"><div class="p-title">旅途中</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="street" onclick="openLb(this)">
+    <img class="photo-real" src="images/37f8ff72eccde02d9b567dc4a042e0d2.jpg" alt="街拍"/>
+    <div class="photo-overlay"><div class="p-title">街角</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="landscape" onclick="openLb(this)">
+    <img class="photo-real" src="images/3a40101a8356014f1ab76a0bab995c9e.jpg" alt="风景"/>
+    <div class="photo-overlay"><div class="p-title">山野</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="mood" onclick="openLb(this)">
+    <img class="photo-real" src="images/5fa945150312c33a7fd5d7135c26d694.jpg" alt="氛围"/>
+    <div class="photo-overlay"><div class="p-title">深夜</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="travel" onclick="openLb(this)">
+    <img class="photo-real" src="images/684372230f71894a8e68fd3ae84cdca9.jpg" alt="旅行"/>
+    <div class="photo-overlay"><div class="p-title">远方</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="street" onclick="openLb(this)">
+    <img class="photo-real" src="images/756abb4b0b3568a7754d84dd0f57aa20.jpg" alt="街拍"/>
+    <div class="photo-overlay"><div class="p-title">城市</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="landscape" onclick="openLb(this)">
+    <img class="photo-real" src="images/76260a7b37e3fc7f64b8ffbf506e2acb.jpg" alt="风景"/>
+    <div class="photo-overlay"><div class="p-title">自然</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="mood" onclick="openLb(this)">
+    <img class="photo-real" src="images/781feb4ae58dd05270405276ca74159f.jpg" alt="氛围"/>
+    <div class="photo-overlay"><div class="p-title">静默</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="travel" onclick="openLb(this)">
+    <img class="photo-real" src="images/935e185c615293d27083d67b5679545b.jpg" alt="旅行"/>
+    <div class="photo-overlay"><div class="p-title">行走</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="street" onclick="openLb(this)">
+    <img class="photo-real" src="images/977ed31ea6b939e22adcefd34e0b4699.jpg" alt="街拍"/>
+    <div class="photo-overlay"><div class="p-title">街拍</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="landscape" onclick="openLb(this)">
+    <img class="photo-real" src="images/99a43c81f87628230aefb13df4b20044.jpg" alt="风景"/>
+    <div class="photo-overlay"><div class="p-title">风光</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="mood" onclick="openLb(this)">
+    <img class="photo-real" src="images/99aec8d4d9cb9bcc6c9230add17dd09a.jpg" alt="氛围"/>
+    <div class="photo-overlay"><div class="p-title">光影</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="travel" onclick="openLb(this)">
+    <img class="photo-real" src="images/ac8a33533d621927889816d75f01269f.jpg" alt="旅行"/>
+    <div class="photo-overlay"><div class="p-title">旅途</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="street" onclick="openLb(this)">
+    <img class="photo-real" src="images/b6d0c57e4d17dd9bcd45387cd9a2bb77.jpg" alt="街拍"/>
+    <div class="photo-overlay"><div class="p-title">午后</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="landscape" onclick="openLb(this)">
+    <img class="photo-real" src="images/c95251474326ad35e06e0755534fcb23.jpg" alt="风景"/>
+    <div class="photo-overlay"><div class="p-title">远山</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="mood" onclick="openLb(this)">
+    <img class="photo-real" src="images/e905006bc24f75d8c90a53f56d3e3dbb.jpg" alt="氛围"/>
+    <div class="photo-overlay"><div class="p-title">夜色</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="travel" onclick="openLb(this)">
+    <img class="photo-real" src="images/ed1bda3e0c5369ac67ae67a418c1e991.jpg" alt="旅行"/>
+    <div class="photo-overlay"><div class="p-title">出发</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="street" onclick="openLb(this)">
+    <img class="photo-real" src="images/f1b03b44368bd25c23dfe359d63b9b86.jpg" alt="街拍"/>
+    <div class="photo-overlay"><div class="p-title">路过</div><div class="p-date">2026</div></div>
+  </div>
+
+  <div class="photo-item fi" data-cat="landscape" onclick="openLb(this)">
+    <img class="photo-real" src="images/f7e104ab7e569ac6ef5cf8b61057d031.jpg" alt="风景"/>
+    <div class="photo-overlay"><div class="p-title">清晨</div><div class="p-date">2026</div></div>
+  </div>
+
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <span id="lb-close" onclick="closeLb()">✕</span>
+  <img id="lb-img" src="" alt=""/>
+  <div id="lb-info"></div>
+</div>
+
+<footer style="text-align:center;padding:2rem;font-size:.72rem;color:#6b4560;border-top:1px solid rgba(199,91,138,.15);letter-spacing:.1em;">
+  <a href="index.html" style="color:var(--pkm);text-decoration:none;">← 返回主页</a> &nbsp;·&nbsp; 27in. &nbsp;·&nbsp; <em>光是最温柔的语言</em>
+</footer>
+
+<script>
+function filterPhoto(cat,btn){
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.photo-item').forEach(item=>{
+    if(cat==='all'||item.dataset.cat===cat){item.style.display='block';}
+    else{item.style.display='none';}
+  });
+}
+function openLb(el){
+  const lb=document.getElementById('lightbox');
+  const img=el.querySelector('img.photo-real');
+  const title=el.querySelector('.p-title')?el.querySelector('.p-title').textContent:'';
+  const date=el.querySelector('.p-date')?el.querySelector('.p-date').textContent:'';
+  document.getElementById('lb-img').src=img?img.src:'';
+  document.getElementById('lb-info').innerHTML=`<div style="font-size:.9rem;margin-bottom:.2rem;">${title}</div><div style="font-size:.72rem;color:var(--pkm);">${date}</div>`;
+  lb.classList.add('open');
+}
+function closeLb(){document.getElementById('lightbox').classList.remove('open');}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>
+

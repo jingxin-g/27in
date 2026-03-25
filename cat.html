@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>原苏苏 · 雪碧 🐾</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+:root{--pk:#c75b8a;--pkm:#e891b5;--pkl:#f9d0e4;--pkp:#fdf0f6;--td:#3a2435;--tm:#6b3a56;--tl:#a07090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--pkp);color:var(--td);font-family:'Noto Serif SC',serif;min-height:100vh;overflow-x:hidden;}
+
+/* 飘落装饰 */
+.floats{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.fl{position:absolute;top:-40px;animation:fall linear infinite;opacity:0;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:.6;}100%{transform:translateY(110vh) rotate(400deg);opacity:0;}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;width:100%;padding:.85rem 2rem;display:flex;align-items:center;gap:1rem;z-index:100;background:rgba(253,240,246,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--pkl);}
+.nav-back{color:var(--pk);text-decoration:none;font-size:.82rem;letter-spacing:.08em;display:flex;align-items:center;gap:.4rem;transition:gap .2s;}
+.nav-back:hover{gap:.7rem;}
+.nav-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--td);}
+
+/* hero */
+.hero{position:relative;z-index:1;padding:7rem 2rem 3rem;text-align:center;}
+.cat-spin{font-size:5.5rem;display:inline-block;animation:bobCat 3.5s ease-in-out infinite;margin-bottom:.8rem;filter:drop-shadow(0 6px 18px rgba(199,91,138,.25));}
+@keyframes bobCat{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-14px) rotate(3deg);}}
+.lbl{font-size:.68rem;letter-spacing:.35em;color:var(--pk);text-transform:uppercase;margin-bottom:.5rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,5rem);color:var(--pk);font-style:italic;margin-bottom:.3rem;text-shadow:0 3px 20px rgba(199,91,138,.2);}
+.name-pill{display:inline-flex;align-items:center;gap:.7rem;margin:.8rem 0 1.4rem;padding:.5rem 1.6rem;background:rgba(255,255,255,.75);border:1px solid var(--pkl);border-radius:100px;backdrop-filter:blur(8px);}
+.name-pill .big{font-size:.9rem;color:var(--td);letter-spacing:.1em;}
+.name-pill .sep{color:var(--pkl);}
+.name-pill .small{font-size:.82rem;color:var(--pk);font-style:italic;}
+.hero-desc{color:var(--tm);font-size:.9rem;line-height:2.4;max-width:420px;margin:0 auto;}
+
+/* 标签 */
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.6rem 0 0;position:relative;z-index:1;}
+.tag{font-size:.75rem;padding:.35rem .9rem;border-radius:100px;background:rgba(255,255,255,.7);border:1px solid var(--pkl);color:var(--pk);}
+
+/* 画廊 */
+.gallery-section{max-width:900px;margin:0 auto;padding:3rem 1.5rem 5rem;position:relative;z-index:1;}
+.sec-head{text-align:center;margin-bottom:2.5rem;}
+.sec-head h2{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--td);font-style:italic;margin-bottom:.4rem;}
+.sec-head p{font-size:.78rem;color:var(--tl);letter-spacing:.1em;}
+.line{width:56px;height:2px;background:linear-gradient(to right,transparent,var(--pk),transparent);margin:.8rem auto;}
+
+/* 三张大图居中排列 */
+.cat-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+@media(max-width:700px){.cat-gallery{grid-template-columns:1fr;}}
+@media(max-width:1000px) and (min-width:701px){.cat-gallery{grid-template-columns:repeat(2,1fr);}}
+
+.cat-card{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;box-shadow:0 8px 30px rgba(199,91,138,.12);transition:transform .35s,box-shadow .35s;background:#fff;}
+.cat-card:hover{transform:translateY(-7px);box-shadow:0 18px 50px rgba(199,91,138,.25);}
+.cat-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .5s;}
+.cat-card:hover img{transform:scale(1.05);}
+.cat-card-info{padding:1rem 1.2rem 1.2rem;background:#fff;}
+.cat-card-info .c-name{font-size:.88rem;color:var(--pk);letter-spacing:.08em;margin-bottom:.2rem;}
+.cat-card-info .c-sub{font-size:.72rem;color:var(--tl);letter-spacing:.06em;}
+
+/* 情话卡 */
+.love-note{max-width:560px;margin:0 auto 4rem;padding:2.5rem 2rem;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(249,208,228,.4));border:1px solid var(--pkl);border-radius:24px;text-align:center;position:relative;z-index:1;box-shadow:0 8px 30px rgba(199,91,138,.1);}
+.love-note .q-mark{font-size:4rem;color:var(--pkl);font-family:Georgia,serif;line-height:.8;margin-bottom:.5rem;display:block;}
+.love-note p{font-size:.92rem;color:var(--tm);line-height:2.4;font-style:italic;}
+.love-note .from{margin-top:1rem;font-size:.72rem;color:var(--pk);letter-spacing:.1em;}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(58,36,53,.96);z-index:300;display:none;align-items:center;justify-content:center;backdrop-filter:blur(12px);}
+#lb.open{display:flex;}
+#lb img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:16px;box-shadow:0 0 60px rgba(199,91,138,.4);}
+#lb-close{position:absolute;top:1.4rem;right:1.8rem;color:#fff;font-size:2rem;cursor:pointer;opacity:.7;transition:opacity .2s;line-height:1;}
+#lb-close:hover{opacity:1;}
+#lb-prev,#lb-next{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:3rem;cursor:pointer;opacity:.45;transition:opacity .2s;user-select:none;padding:.5rem 1.2rem;}
+#lb-prev{left:.5rem;}#lb-next{right:.5rem;}
+#lb-prev:hover,#lb-next:hover{opacity:1;}
+
+.fi{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="floats" id="floats"></div>
+
+<nav class="nav">
+  <a class="nav-back" href="index.html">← 返回主页</a>
+  <span style="color:var(--pkl);">|</span>
+  <span class="nav-title">原苏苏 · 雪碧</span>
+</nav>
+
+<!-- hero -->
+<div class="hero">
+  <div class="cat-spin">🐈</div>
+  <p class="lbl fi">My beloved cat · 最爱的小猫</p>
+  <h1 class="fi">原苏苏</h1>
+  <div class="name-pill fi">
+    <span class="big">大名 · 原苏苏</span>
+    <span class="sep">｜</span>
+    <span class="small">小名 · 雪碧 🥤</span>
+  </div>
+  <p class="hero-desc fi">
+    软软的毛，圆圆的眼睛<br/>
+    站在那里什么都不用做<br/>
+    <em style="color:var(--pk);">就已经是全世界最好的存在。</em>
+  </p>
+  <div class="tags fi">
+    <span class="tag">🐾 黏人精</span>
+    <span class="tag">😴 睡眠大师</span>
+    <span class="tag">🎀 软乎乎</span>
+    <span class="tag">🥤 雪碧本人</span>
+    <span class="tag">💕 家里的宝</span>
+    <span class="tag">✨ 治愈系</span>
+  </div>
+</div>
+
+<!-- 情话卡 -->
+<div class="love-note fi">
+  <span class="q-mark">"</span>
+  <p>回到家，看到雪碧在等你<br/>
+  那一刻所有的疲惫都不算什么<br/>
+  这就是养猫的人才懂的温柔。</p>
+  <div class="from">— 写给雪碧 🐾</div>
+</div>
+
+<!-- 画廊 -->
+<div class="gallery-section">
+  <div class="sec-head fi">
+    <h2>雪碧的相册</h2>
+    <div class="line"></div>
+    <p>每一张都是最好的瞬间 · 拍不完的可爱</p>
+  </div>
+
+  <div class="cat-gallery">
+    <div class="cat-card fi" onclick="openLb(0)">
+      <img src="images/猫猫.jpg" alt="雪碧"/>
+      <div class="cat-card-info">
+        <div class="c-name">雪碧 · 原苏苏</div>
+        <div class="c-sub">认真看镜头的样子</div>
+      </div>
+    </div>
+    <div class="cat-card fi" onclick="openLb(1)">
+      <img src="images/猫猫2.jpg" alt="雪碧"/>
+      <div class="cat-card-info">
+        <div class="c-name">雪碧 · 原苏苏</div>
+        <div class="c-sub">慵懒的午后时光</div>
+      </div>
+    </div>
+    <div class="cat-card fi" onclick="openLb(2)">
+      <img src="images/猫猫3.jpg" alt="雪碧"/>
+      <div class="cat-card-info">
+        <div class="c-name">雪碧 · 原苏苏</div>
+        <div class="c-sub">软软的小团子</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lb">
+  <span id="lb-close" onclick="closeLb()">✕</span>
+  <span id="lb-prev" onclick="shiftLb(-1)">‹</span>
+  <span id="lb-next" onclick="shiftLb(1)">›</span>
+  <img id="lb-img" src="" alt="雪碧"/>
+</div>
+
+<footer style="text-align:center;padding:2rem;font-size:.72rem;color:var(--tl);border-top:1px solid var(--pkl);letter-spacing:.1em;position:relative;z-index:1;">
+  <a href="index.html" style="color:var(--pk);text-decoration:none;">← 返回主页</a>
+  &nbsp;·&nbsp; 27in. &nbsp;·&nbsp; <em>雪碧是世界上最好的猫 🐾</em>
+</footer>
+
+<script>
+// 飘落动效
+const fe=document.getElementById('floats');
+['🐾','💕','🌸','✨','🩷','🎀'].forEach(c=>{
+  for(let i=0;i<4;i++){
+    const el=document.createElement('span');
+    el.className='fl';
+    el.textContent=c;
+    el.style.cssText=`left:${Math.random()*100}%;font-size:${.7+Math.random()*.7}rem;animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*18}s;`;
+    fe.appendChild(el);
+  }
+});
+
+// lightbox
+const srcs=['images/猫猫.jpg','images/猫猫2.jpg','images/猫猫3.jpg'];
+let cur=0;
+function openLb(i){cur=i;document.getElementById('lb-img').src=srcs[cur];document.getElementById('lb').classList.add('open');}
+function closeLb(){document.getElementById('lb').classList.remove('open');}
+function shiftLb(d){cur=(cur+d+srcs.length)%srcs.length;document.getElementById('lb-img').src=srcs[cur];}
+document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)closeLb();});
+document.addEventListener('keydown',e=>{
+  const lb=document.getElementById('lb');
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')shiftLb(-1);
+  if(e.key==='ArrowRight')shiftLb(1);
+});
+
+
+// 返回主页保存滚动位置
+document.querySelectorAll('a[href="index.html"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    sessionStorage.setItem('restoreScroll', sessionStorage.getItem('indexScroll') || '0');
+  });
+});
+// 入场动画
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>
+

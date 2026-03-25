@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>小说书单 · 27in.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+:root{--pk:#c75b8a;--pkm:#e891b5;--pkl:#f9d0e4;--pkp:#fdf0f6;--td:#3a2435;--tm:#6b3a56;--tl:#a07090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--pkp);color:var(--td);font-family:'Noto Serif SC',serif;min-height:100vh;}
+
+.nav{position:fixed;top:0;left:0;width:100%;padding:.9rem 2rem;display:flex;align-items:center;gap:1rem;z-index:100;background:rgba(253,240,246,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--pkl);}
+.nav-back{color:var(--pk);text-decoration:none;font-size:.82rem;letter-spacing:.08em;display:flex;align-items:center;gap:.4rem;transition:gap .2s;}
+.nav-back:hover{gap:.7rem;}
+.nav-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--td);}
+
+.page-hero{padding:8rem 2rem 4rem;text-align:center;}
+.lbl{font-size:.68rem;letter-spacing:.35em;color:var(--pk);text-transform:uppercase;margin-bottom:.6rem;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,3.8rem);color:var(--td);margin-bottom:1.2rem;}
+.page-hero p{color:var(--tm);font-size:.88rem;line-height:2.2;max-width:440px;margin:0 auto;}
+
+/* 空状态 */
+.empty-state{max-width:480px;margin:4rem auto 8rem;text-align:center;padding:0 2rem;}
+.empty-icon{font-size:4rem;margin-bottom:1.5rem;opacity:.6;}
+.empty-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--td);margin-bottom:.8rem;}
+.empty-desc{font-size:.85rem;color:var(--tl);line-height:2;}
+
+.fi{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-back" href="index.html" id="nav-back">← 返回主页</a>
+  <span style="color:var(--pkl);">|</span>
+  <span class="nav-title">小说书单</span>
+</nav>
+
+<div class="page-hero">
+  <p class="lbl fi">Books · 故事</p>
+  <h1 class="fi">那些陪我的故事</h1>
+  <p class="fi">好的小说不是消遣，是另一种活法<br/>在别人的故事里，找到自己的答案</p>
+</div>
+
+<div class="empty-state fi">
+  <div class="empty-icon">📚</div>
+  <div class="empty-title">书单整理中</div>
+  <div class="empty-desc">那些翻过的书页，喜欢的故事<br/>正在慢慢归档，敬请期待 ✨</div>
+</div>
+
+<footer style="text-align:center;padding:2rem;font-size:.72rem;color:var(--tl);border-top:1px solid var(--pkl);letter-spacing:.1em;">
+  <a href="index.html" style="color:var(--pk);text-decoration:none;">← 返回主页</a> &nbsp;·&nbsp; 27in. &nbsp;·&nbsp; <em>在别人的故事里，活了更多次</em>
+</footer>
+
+<script>
+// 返回主页时恢复滚动位置
+const navBack = document.getElementById('nav-back');
+navBack.addEventListener('click', function(e){
+  e.preventDefault();
+  const pos = sessionStorage.getItem('indexScroll');
+  window.location.href = 'index.html';
+  if(pos) {
+    sessionStorage.setItem('restoreScroll', pos);
+  }
+});
+
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>

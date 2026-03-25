@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>旅行足迹 · 27in.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+:root{--pk:#c75b8a;--pkm:#e891b5;--pkl:#f9d0e4;--pkp:#fdf0f6;--td:#3a2435;--tm:#6b3a56;--tl:#a07090;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--pkp);color:var(--td);font-family:'Noto Serif SC',serif;min-height:100vh;}
+
+.nav{position:fixed;top:0;left:0;width:100%;padding:.9rem 2rem;display:flex;align-items:center;gap:1rem;z-index:100;background:rgba(253,240,246,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--pkl);}
+.nav-back{color:var(--pk);text-decoration:none;font-size:.82rem;letter-spacing:.08em;display:flex;align-items:center;gap:.4rem;transition:gap .2s;}
+.nav-back:hover{gap:.7rem;}
+.nav-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--td);}
+
+.page-hero{padding:8rem 2rem 3rem;text-align:center;}
+.page-hero .sec-label{font-size:.7rem;letter-spacing:.3em;color:var(--pk);text-transform:uppercase;margin-bottom:.5rem;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.5rem);color:var(--td);margin-bottom:1rem;}
+.page-hero p{color:var(--tm);font-size:.9rem;line-height:2;max-width:500px;margin:0 auto;}
+.stat-row{display:flex;justify-content:center;gap:3rem;margin-top:2rem;flex-wrap:wrap;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--pk);}
+.stat-label{font-size:.72rem;color:var(--tl);letter-spacing:.1em;margin-top:.2rem;}
+
+.map-section{max-width:860px;margin:0 auto;padding:2rem;}
+.map-container{position:relative;background:rgba(255,255,255,.65);border:1px solid var(--pkl);border-radius:24px;padding:2rem;backdrop-filter:blur(8px);box-shadow:0 8px 40px rgba(199,91,138,.1);}
+.map-title{text-align:center;font-size:.78rem;letter-spacing:.2em;color:var(--tl);margin-bottom:1.5rem;text-transform:uppercase;}
+
+#china-map{width:100%;height:auto;display:block;}
+.province{fill:#f5dce8;stroke:#e8b8d0;stroke-width:0.5;transition:fill .3s,filter .3s;cursor:default;}
+.province.visited{fill:var(--pkm);stroke:var(--pk);stroke-width:0.8;}
+.province:hover{filter:brightness(1.08);}
+
+.city-dot{cursor:pointer;transition:transform .2s;}
+.city-dot:hover{transform:scale(1.4);}
+.city-dot circle{fill:var(--pk);stroke:#fff;stroke-width:1.5;}
+.city-dot.lit circle{fill:var(--pk);stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 4px rgba(199,91,138,.7));}
+.city-dot text{font-size:5px;fill:var(--td);font-family:'Noto Serif SC',sans-serif;pointer-events:none;text-anchor:middle;}
+
+.tooltip{position:absolute;background:var(--pk);color:#fff;padding:.4rem .9rem;border-radius:100px;font-size:.72rem;letter-spacing:.06em;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:10;}
+
+.legend{display:flex;align-items:center;justify-content:center;gap:2rem;margin-top:1.5rem;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--tl);}
+.legend-dot{width:12px;height:12px;border-radius:50%;}
+.legend-dot.lit{background:var(--pk);box-shadow:0 0 6px rgba(199,91,138,.6);}
+.legend-dot.unlit{background:#f5dce8;border:1px solid #e8b8d0;}
+
+.seasons-section{max-width:860px;margin:0 auto;padding:0 2rem 5rem;}
+.seasons-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--td);margin-bottom:.5rem;}
+.seasons-title::after{content:'';display:block;width:44px;height:3px;background:linear-gradient(90deg,var(--pk),var(--pkl));margin-top:.6rem;border-radius:3px;}
+.seasons-tabs{display:flex;gap:.8rem;margin:2rem 0 1.5rem;flex-wrap:wrap;}
+.s-tab{padding:.45rem 1.2rem;border-radius:100px;font-size:.8rem;cursor:pointer;border:1px solid var(--pkl);background:rgba(255,255,255,.7);color:var(--tm);transition:all .25s;letter-spacing:.06em;}
+.s-tab.active,.s-tab:hover{background:var(--pk);border-color:var(--pk);color:#fff;}
+.season-panel{display:none;}
+.season-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
+.city-card{background:rgba(255,255,255,.72);border:1px solid var(--pkl);border-radius:16px;padding:1.4rem;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+.city-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(199,91,138,.15);}
+.city-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--season-color,var(--pk));border-radius:4px 0 0 4px;}
+.city-card .city-name{font-size:1rem;color:var(--td);font-weight:600;margin-bottom:.35rem;}
+.city-card .city-note{font-size:.78rem;color:var(--tl);line-height:1.7;}
+
+.fi{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:600px){.stat-row{gap:1.5rem;}.seasons-tabs{gap:.5rem;}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-back" href="index.html">← 返回主页</a>
+  <span style="color:var(--pkl);">|</span>
+  <span class="nav-title">旅行足迹</span>
+</nav>
+
+<div class="page-hero">
+  <p class="sec-label">Travel · Footprints</p>
+  <h1>走过的地方</h1>
+  <p>每一座城市，都是生命里一段不同风景的句号<br/>那些路过的风景，成为了我的一部分</p>
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="stat-num">20</div>
+      <div class="stat-label">座城市</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">11</div>
+      <div class="stat-label">个省份</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">个故事</div>
+    </div>
+  </div>
+</div>
+
+<!-- 地图 -->
+<div class="map-section fi">
+  <div class="map-container">
+    <div class="map-title">✦ 足迹地图 ✦</div>
+    <div style="position:relative;">
+      <svg id="china-map" viewBox="70 10 680 580" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- 新疆 -->
+        <path class="province" id="xinjiang" d="M78,18 L95,15 L118,20 L145,18 L168,25 L188,35 L205,50 L218,65 L225,82 L228,100 L222,118 L210,132 L198,145 L185,155 L170,162 L155,168 L140,172 L125,175 L108,172 L95,165 L82,155 L72,142 L68,128 L70,112 L75,95 L80,78 L80,55 Z"/>
+        <!-- 西藏 -->
+        <path class="province" id="xizang" d="M108,172 L125,175 L140,172 L155,168 L170,162 L185,155 L198,145 L210,132 L222,148 L228,168 L225,188 L218,205 L208,220 L195,232 L180,240 L165,245 L150,248 L135,248 L120,245 L108,238 L98,228 L90,215 L85,200 L85,185 Z"/>
+        <!-- 青海 -->
+        <path class="province" id="qinghai" d="M210,132 L228,100 L248,95 L268,98 L285,108 L298,122 L305,138 L305,155 L298,170 L285,182 L270,190 L255,195 L240,195 L225,188 L222,168 L222,148 Z"/>
+        <!-- 甘肃 -->
+        <path class="province" id="gansu" d="M228,100 L248,78 L268,65 L285,58 L305,55 L325,58 L342,68 L355,80 L362,95 L362,112 L355,125 L342,135 L328,142 L312,148 L298,148 L285,142 L275,132 L268,118 L258,108 L248,95 Z"/>
+        <!-- 内蒙古 -->
+        <path class="province" id="neimenggu" d="M228,65 L248,55 L268,48 L295,42 L325,38 L355,35 L385,32 L415,32 L442,35 L468,42 L492,52 L512,65 L528,80 L532,95 L525,108 L512,118 L498,125 L482,128 L465,128 L448,122 L432,115 L415,112 L398,112 L382,118 L368,128 L355,135 L342,135 L325,128 L308,122 L292,118 L278,118 L265,122 L252,128 L242,118 L235,105 Z"/>
+        <!-- 宁夏 -->
+        <path class="province" id="ningxia" d="M328,142 L342,135 L355,135 L368,142 L375,155 L372,168 L362,178 L348,182 L335,178 L325,168 L322,155 Z"/>
+        <!-- 陕西 -->
+        <path class="province" id="shaanxi" d="M362,112 L382,118 L398,112 L415,112 L432,115 L448,122 L452,138 L448,155 L440,168 L428,178 L415,185 L400,188 L385,185 L372,178 L362,168 L355,155 L355,138 Z"/>
+        <!-- 山西 -->
+        <path class="province visited" id="shanxi" d="M448,122 L465,128 L482,128 L498,122 L512,128 L518,142 L515,158 L505,168 L492,175 L478,178 L465,175 L452,168 L448,155 Z"/>
+        <!-- 河北 -->
+        <path class="province visited" id="hebei" d="M498,125 L512,118 L528,112 L545,115 L558,125 L565,138 L562,152 L552,162 L538,168 L525,168 L512,162 L505,148 L512,135 L518,122 Z"/>
+        <!-- 北京 -->
+        <path class="province visited" id="beijing" d="M528,112 L538,108 L548,112 L552,122 L548,132 L538,135 L528,130 L522,120 Z"/>
+        <!-- 天津 -->
+        <path class="province visited" id="tianjin" d="M552,125 L562,122 L568,132 L565,142 L555,145 L548,138 Z"/>
+        <!-- 辽宁 -->
+        <path class="province visited" id="liaoning" d="M528,80 L548,72 L568,68 L588,68 L605,75 L618,88 L622,102 L618,115 L608,125 L595,130 L580,132 L565,128 L552,120 L545,108 L535,98 Z"/>
+        <!-- 吉林 -->
+        <path class="province" id="jilin" d="M568,52 L588,45 L608,42 L628,45 L645,55 L655,68 L652,82 L642,92 L628,98 L612,100 L598,98 L585,90 L575,78 Z"/>
+        <!-- 黑龙江 -->
+        <path class="province visited" id="heilongjiang" d="M588,18 L612,15 L635,18 L655,28 L672,42 L682,58 L682,75 L672,88 L658,95 L642,98 L628,95 L612,88 L600,78 L592,65 L585,50 Z"/>
+        <!-- 山东 -->
+        <path class="province visited" id="shandong" d="M512,162 L528,155 L545,152 L562,155 L578,162 L588,175 L585,188 L575,198 L558,202 L542,198 L528,188 L518,178 L512,165 Z"/>
+        <!-- 河南 -->
+        <path class="province visited" id="henan" d="M415,185 L432,182 L448,182 L465,185 L478,195 L485,208 L482,222 L472,232 L458,238 L442,238 L428,232 L415,222 L408,208 L408,195 Z"/>
+        <!-- 江苏 -->
+        <path class="province visited" id="jiangsu" d="M528,188 L545,185 L562,185 L578,192 L588,205 L585,218 L578,228 L565,235 L552,235 L538,228 L528,215 L525,202 Z"/>
+        <!-- 上海 -->
+        <path class="province visited" id="shanghai" d="M578,218 L588,215 L595,225 L590,235 L580,235 L575,228 Z"/>
+        <!-- 安徽 -->
+        <path class="province" id="anhui" d="M478,195 L498,195 L515,198 L528,208 L528,225 L522,238 L510,248 L495,252 L480,248 L468,238 L462,225 L462,208 Z"/>
+        <!-- 湖北 -->
+        <path class="province visited" id="hubei" d="M408,208 L428,208 L445,212 L462,218 L472,232 L470,248 L460,258 L445,265 L428,268 L412,265 L398,255 L390,242 L390,228 Z"/>
+        <!-- 浙江 -->
+        <path class="province visited" id="zhejiang" d="M522,238 L538,242 L552,248 L562,258 L562,272 L552,282 L538,285 L525,282 L512,272 L508,258 L510,245 Z"/>
+        <!-- 江西 -->
+        <path class="province" id="jiangxi" d="M480,248 L498,252 L512,258 L518,272 L515,288 L505,298 L490,302 L475,298 L462,288 L458,272 L462,258 Z"/>
+        <!-- 湖南 -->
+        <path class="province" id="hunan" d="M428,268 L448,268 L462,272 L472,285 L472,302 L462,312 L448,318 L432,318 L418,312 L408,298 L405,282 L410,268 Z"/>
+        <!-- 重庆 -->
+        <path class="province" id="chongqing" d="M385,232 L405,232 L418,240 L422,255 L418,268 L405,275 L390,272 L378,262 L375,248 Z"/>
+        <!-- 四川 -->
+        <path class="province visited" id="sichuan" d="M298,185 L318,182 L338,182 L358,185 L375,195 L385,208 L388,225 L385,242 L375,252 L362,258 L348,258 L335,252 L322,242 L312,228 L305,212 L298,198 Z"/>
+        <!-- 贵州 -->
+        <path class="province" id="guizhou" d="M390,272 L408,272 L422,278 L432,292 L428,308 L418,318 L405,322 L390,318 L378,308 L372,295 L375,280 Z"/>
+        <!-- 云南 -->
+        <path class="province" id="yunnan" d="M305,258 L322,255 L338,258 L355,265 L368,278 L372,295 L368,312 L358,322 L342,328 L325,328 L310,322 L298,310 L292,295 L292,278 L298,265 Z"/>
+        <!-- 广西 -->
+        <path class="province" id="guangxi" d="M378,308 L398,308 L415,312 L428,322 L432,338 L428,352 L415,360 L400,365 L385,360 L372,348 L368,332 L372,318 Z"/>
+        <!-- 广东 -->
+        <path class="province" id="guangdong" d="M428,298 L448,302 L465,308 L478,322 L482,338 L478,352 L465,362 L450,368 L435,368 L420,362 L408,350 L405,335 L408,320 L418,312 Z"/>
+        <!-- 福建 -->
+        <path class="province visited" id="fujian" d="M505,272 L522,278 L535,290 L538,305 L532,318 L518,325 L505,322 L492,312 L488,298 L490,282 Z"/>
+        <!-- 台湾 -->
+        <ellipse cx="562" cy="340" rx="12" ry="22" class="province" transform="rotate(-12,562,340)"/>
+        <!-- 海南 -->
+        <ellipse cx="428" cy="390" rx="18" ry="12" class="province"/>
+        <!-- 南海诸岛框 -->
+        <rect x="625" y="330" width="108" height="108" rx="6" class="province" opacity="0.25"/>
+        <text x="679" y="390" font-size="7" fill="#c4a0b8" text-anchor="middle" font-family="'Noto Serif SC',sans-serif">南海诸岛</text>
+
+        <!-- 访问城市标记 -->
+        <g id="city-markers">
+          <g class="city-dot lit" data-city="武汉"><circle cx="448" cy="248" r="4.5"/><text x="448" y="242">武汉</text></g>
+          <g class="city-dot lit" data-city="北京"><circle cx="535" cy="120" r="4.5"/><text x="535" y="114">北京</text></g>
+          <g class="city-dot lit" data-city="天津"><circle cx="558" cy="133" r="4.5"/><text x="558" y="127">天津</text></g>
+          <g class="city-dot lit" data-city="上海"><circle cx="583" cy="225" r="4.5"/><text x="583" y="219">上海</text></g>
+          <g class="city-dot lit" data-city="南京"><circle cx="538" cy="212" r="4.5"/><text x="538" y="206">南京</text></g>
+          <g class="city-dot lit" data-city="苏州"><circle cx="552" cy="220" r="4.5"/><text x="552" y="214">苏州</text></g>
+          <g class="city-dot lit" data-city="杭州"><circle cx="545" cy="255" r="4.5"/><text x="545" y="249">杭州</text></g>
+          <g class="city-dot lit" data-city="福州"><circle cx="510" cy="302" r="4.5"/><text x="510" y="296">福州</text></g>
+          <g class="city-dot lit" data-city="厦门"><circle cx="508" cy="315" r="4.5"/><text x="508" y="309">厦门</text></g>
+          <g class="city-dot lit" data-city="泉州"><circle cx="520" cy="310" r="4.5"/><text x="520" y="304">泉州</text></g>
+          <g class="city-dot lit" data-city="宁德"><circle cx="520" cy="290" r="4.5"/><text x="520" y="284">宁德</text></g>
+          <g class="city-dot lit" data-city="成都"><circle cx="335" cy="235" r="4.5"/><text x="335" y="229">成都</text></g>
+          <g class="city-dot lit" data-city="郑州"><circle cx="435" cy="215" r="4.5"/><text x="435" y="209">郑州</text></g>
+          <g class="city-dot lit" data-city="太原"><circle cx="480" cy="155" r="4.5"/><text x="480" y="149">太原</text></g>
+          <g class="city-dot lit" data-city="晋城"><circle cx="468" cy="172" r="4.5"/><text x="468" y="166">晋城</text></g>
+          <g class="city-dot lit" data-city="石家庄"><circle cx="518" cy="152" r="4.5"/><text x="518" y="146">石家庄</text></g>
+          <g class="city-dot lit" data-city="呼和浩特"><circle cx="415" cy="95" r="4.5"/><text x="415" y="89">呼和浩特</text></g>
+          <g class="city-dot lit" data-city="沈阳"><circle cx="580" cy="112" r="4.5"/><text x="580" y="106">沈阳</text></g>
+          <g class="city-dot lit" data-city="哈尔滨"><circle cx="628" cy="58" r="4.5"/><text x="628" y="52">哈尔滨</text></g>
+          <g class="city-dot lit" data-city="青岛"><circle cx="565" cy="178" r="4.5"/><text x="565" y="172">青岛</text></g>
+        </g>
+      </svg>
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot lit"></div>已到访</div>
+      <div class="legend-item"><div class="legend-dot unlit"></div>未到访</div>
+    </div>
+  </div>
+</div>
+
+<!-- 四季足迹 -->
+<div class="seasons-section" style="margin-top:3rem;">
+  <p style="font-size:.68rem;letter-spacing:.3em;color:var(--pk);text-transform:uppercase;margin-bottom:.5rem;" class="fi">By Season</p>
+  <h2 class="seasons-title fi">四季足迹</h2>
+  <div class="seasons-tabs fi">
+    <button class="s-tab active" onclick="switchSeason('spring',this)">🌸 春</button>
+    <button class="s-tab" onclick="switchSeason('summer',this)">☀️ 夏</button>
+    <button class="s-tab" onclick="switchSeason('autumn',this)">🍂 秋</button>
+    <button class="s-tab" onclick="switchSeason('winter',this)">❄️ 冬</button>
+  </div>
+
+  <!-- 春 -->
+  <div class="season-panel active" id="panel-spring">
+    <div class="city-card" style="--season-color:#e89dc5;">
+      <div class="city-name">南京</div>
+      <div class="city-note">春天的樱花山，一树一树的花开，好像整个城市都在浪漫</div>
+    </div>
+    <div class="city-card" style="--season-color:#e89dc5;">
+      <div class="city-name">杭州</div>
+      <div class="city-note">西湖边柳树新抽嫩芽，苏堤上人群疏稀零落，那种平静令人迷恋</div>
+    </div>
+    <div class="city-card" style="--season-color:#e89dc5;">
+      <div class="city-name">苏州</div>
+      <div class="city-note">园林里的春天是藏起来的，小桥流水，粉墙黛瓦</div>
+    </div>
+    <div class="city-card" style="--season-color:#e89dc5;">
+      <div class="city-name">武汉</div>
+      <div class="city-note">樱花大道，粉色的风，每年如约</div>
+    </div>
+  </div>
+
+  <!-- 夏 -->
+  <div class="season-panel" id="panel-summer">
+    <div class="city-card" style="--season-color:#f4a261;">
+      <div class="city-name">厦门</div>
+      <div class="city-note">鼓浪屿的夏天，海风咸湿，午后的光懒洋洋落在石板路上</div>
+    </div>
+    <div class="city-card" style="--season-color:#f4a261;">
+      <div class="city-name">青岛</div>
+      <div class="city-note">海边的夏天，啤酒、海鲜，和一望无际的蓝</div>
+    </div>
+    <div class="city-card" style="--season-color:#f4a261;">
+      <div class="city-name">上海</div>
+      <div class="city-note">高楼的间隙里也有绿荫，夏夜的外滩灯光倒映在黄浦江里</div>
+    </div>
+    <div class="city-card" style="--season-color:#f4a261;">
+      <div class="city-name">宁德</div>
+      <div class="city-note">一处被遗忘的海滩，静静等待被发现的好地方</div>
+    </div>
+  </div>
+
+  <!-- 秋 -->
+  <div class="season-panel" id="panel-autumn">
+    <div class="city-card" style="--season-color:#c75b8a;">
+      <div class="city-name">北京</div>
+      <div class="city-note">故宫红墙和金黄银杏叶，北京的秋天是属于历史的颜色</div>
+    </div>
+    <div class="city-card" style="--season-color:#c75b8a;">
+      <div class="city-name">成都</div>
+      <div class="city-note">秋天的茶馆胡同子，阳光穿过老树，时间好像慢了下来</div>
+    </div>
+    <div class="city-card" style="--season-color:#c75b8a;">
+      <div class="city-name">太原</div>
+      <div class="city-note">晋祠里的秋色，一种沉静的古老气息</div>
+    </div>
+    <div class="city-card" style="--season-color:#c75b8a;">
+      <div class="city-name">福州</div>
+      <div class="city-note">三坊七巷的秋，不冷不热，刚好漫步</div>
+    </div>
+  </div>
+
+  <!-- 冬 -->
+  <div class="season-panel" id="panel-winter">
+    <div class="city-card" style="--season-color:#7fb3d3;">
+      <div class="city-name">哈尔滨</div>
+      <div class="city-note">冰雪大世界，雪下的温度，灯光在冰里发光，像一个不真实的童话</div>
+    </div>
+    <div class="city-card" style="--season-color:#7fb3d3;">
+      <div class="city-name">沈阳</div>
+      <div class="city-note">故宫里的冬天，大雪白，历史更加庄重</div>
+    </div>
+    <div class="city-card" style="--season-color:#7fb3d3;">
+      <div class="city-name">天津</div>
+      <div class="city-note">意式风情区的冬，暖黄的灯，热乎的煎饼果子</div>
+    </div>
+    <div class="city-card" style="--season-color:#7fb3d3;">
+      <div class="city-name">呼和浩特</div>
+      <div class="city-note">草原的冬天，辽阔得让人觉得自己很渺小，但又很自由</div>
+    </div>
+  </div>
+</div>
+
+<footer style="text-align:center;padding:2rem;font-size:.72rem;color:var(--tl);border-top:1px solid var(--pkl);letter-spacing:.1em;">
+  <a href="index.html" style="color:var(--pk);text-decoration:none;">← 返回主页</a> &nbsp;·&nbsp; 27in. &nbsp;·&nbsp; <em>走过，便是拥有</em>
+</footer>
+
+<script>
+// 城市tooltip
+document.querySelectorAll('.city-dot').forEach(dot=>{
+  const tip=document.getElementById('tooltip');
+  const svg=document.getElementById('china-map');
+  dot.addEventListener('mouseenter',e=>{
+    tip.textContent='📍 '+dot.dataset.city;
+    tip.style.opacity='1';
+  });
+  dot.addEventListener('mousemove',e=>{
+    const rect=svg.parentElement.getBoundingClientRect();
+    tip.style.left=(e.clientX-rect.left+12)+'px';
+    tip.style.top=(e.clientY-rect.top-10)+'px';
+  });
+  dot.addEventListener('mouseleave',()=>{ tip.style.opacity='0'; });
+});
+
+// 季节切换
+function switchSeason(id,btn){
+  document.querySelectorAll('.season-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.s-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// 入场动画
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>ob.observe(el));
+
+// 返回主页保存滚动位置
+document.querySelectorAll('a[href="index.html"]').forEach(a=>{
+  a.addEventListener('click',function(){
+    sessionStorage.setItem('restoreScroll', sessionStorage.getItem('indexScroll')||'0');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>27in. · 罗曼城向导</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --pk:#c75b8a;--pkm:#e891b5;--pkl:#f9d0e4;--pkp:#fdf0f6;
+  --td:#3a2435;--tm:#6b3a56;--tl:#a07090;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--pkp);color:var(--td);font-family:'Noto Serif SC',serif;overflow-x:hidden;}
+
+/* stars */
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.star{position:absolute;border-radius:50%;background:var(--pkm);opacity:0;animation:twinkle var(--d) var(--dl) infinite ease-in-out;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.55;transform:scale(1)}}
+
+/* notes */
+.notes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.note{position:absolute;color:var(--pkm);opacity:0;animation:floatUp var(--d2) var(--dl2) infinite linear;}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) rotate(0deg)}20%{opacity:.4}80%{opacity:.15}100%{opacity:0;transform:translateY(-120vh) rotate(25deg)}}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;background:linear-gradient(155deg,#fce4f0 0%,#fdf0f6 45%,#f5e5f5 100%);overflow:hidden;}
+#hero::before{content:'';position:absolute;width:580px;height:580px;border-radius:50%;background:radial-gradient(circle,rgba(232,145,181,.18) 0%,transparent 70%);top:-120px;left:-160px;animation:pulse 7s ease-in-out infinite;}
+#hero::after{content:'';position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(199,91,138,.12) 0%,transparent 70%);bottom:-80px;right:-100px;animation:pulse 9s ease-in-out infinite reverse;}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+.badge{font-size:.72rem;letter-spacing:.28em;color:var(--pk);border:1px solid var(--pkm);padding:.35rem 1rem;border-radius:100px;margin-bottom:1.5rem;position:relative;z-index:1;background:rgba(255,255,255,.5);backdrop-filter:blur(4px);}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,7rem);font-weight:700;color:var(--pk);line-height:1;position:relative;z-index:1;text-shadow:0 2px 20px rgba(199,91,138,.25);}
+.hero-sub{margin-top:1rem;font-size:clamp(.88rem,2.5vw,1.1rem);color:var(--tm);letter-spacing:.14em;position:relative;z-index:1;}
+.hero-q{margin-top:2rem;max-width:460px;font-size:clamp(1rem,2.5vw,1.2rem);color:var(--td);line-height:2;font-style:italic;position:relative;z-index:1;padding:1.2rem 2rem;border-left:3px solid var(--pkm);background:rgba(255,255,255,.55);border-radius:0 12px 12px 0;backdrop-filter:blur(6px);}
+.hero-tags{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;position:relative;z-index:1;}
+.tag{font-size:.78rem;padding:.38rem .95rem;border-radius:100px;background:rgba(255,255,255,.7);border:1px solid var(--pkl);color:var(--pk);backdrop-filter:blur(4px);transition:all .3s;cursor:default;}
+.tag:hover{background:var(--pk);color:#fff;border-color:var(--pk);transform:translateY(-2px);}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--tl);font-size:.72rem;letter-spacing:.1em;z-index:1;animation:bonce 2s ease-in-out infinite;}
+@keyframes bonce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* divider */
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--pkl),transparent);}
+
+/* sections */
+.sec{position:relative;z-index:1;padding:5rem 2rem;max-width:920px;margin:0 auto;}
+.sec-label{font-size:.68rem;letter-spacing:.3em;color:var(--pk);text-transform:uppercase;margin-bottom:.5rem;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--td);margin-bottom:2.5rem;position:relative;}
+.sec-title::after{content:'';display:block;width:48px;height:3px;background:linear-gradient(90deg,var(--pk),var(--pkl));margin-top:.7rem;border-radius:3px;}
+
+/* about grid */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+.about-card{background:rgba(255,255,255,.7);border:1px solid var(--pkl);border-radius:20px;padding:1.8rem;backdrop-filter:blur(8px);transition:transform .3s,box-shadow .3s;}
+.about-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(199,91,138,.15);}
+.about-card .ic{font-size:2rem;margin-bottom:.8rem;}
+.about-card h3{font-size:.95rem;color:var(--pk);margin-bottom:.5rem;letter-spacing:.05em;}
+.about-card p{font-size:.88rem;color:var(--tm);line-height:1.85;}
+
+/* 罗曼城 */
+#romantic{text-align:center;padding:5rem 2rem;}
+.roman-wrap{max-width:920px;margin:0 auto;}
+.roman-big{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,8vw,5rem);color:var(--pk);letter-spacing:.1em;text-shadow:0 4px 30px rgba(199,91,138,.3);}
+.roman-en{font-size:.85rem;color:var(--tl);letter-spacing:.45em;margin-top:-.4rem;margin-bottom:1rem;}
+.roman-desc{color:var(--tm);font-size:.92rem;max-width:460px;margin:0 auto 2.5rem;line-height:2;}
+.lyric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;}
+.lyric-card{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(249,208,228,.4));border:1px solid var(--pkl);border-radius:16px;padding:1.6rem 1.6rem 1.2rem;text-align:left;backdrop-filter:blur(8px);position:relative;overflow:hidden;transition:transform .3s;}
+.lyric-card:hover{transform:translateY(-4px);}
+.lyric-card::before{content:'"';position:absolute;top:-8px;left:10px;font-size:5rem;color:var(--pkl);font-family:Georgia,serif;line-height:1;}
+.lyric-card p{font-size:.88rem;color:var(--tm);line-height:2;position:relative;z-index:1;font-style:italic;}
+.lyric-src{margin-top:.8rem;font-size:.7rem;color:var(--pk);letter-spacing:.1em;font-style:normal;}
+
+/* 爱好入口 */
+.hobby-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+@media(min-width:640px){.hobby-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:960px){.hobby-grid{grid-template-columns:repeat(5,1fr);}}
+.hobby-entry{background:rgba(255,255,255,.68);border:1px solid var(--pkl);border-radius:20px;padding:2.2rem 1rem 1.8rem;text-align:center;cursor:pointer;text-decoration:none;display:block;transition:all .35s;backdrop-filter:blur(6px);position:relative;overflow:hidden;}
+.hobby-entry::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--pk),var(--pkm));opacity:0;transition:opacity .35s;}
+.hobby-entry:hover::before{opacity:1;}
+.hobby-entry:hover .h-icon,.hobby-entry:hover .h-name,.hobby-entry:hover .h-desc{color:#fff;}
+.hobby-entry:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(199,91,138,.28);}
+.h-icon{font-size:2.5rem;margin-bottom:.8rem;position:relative;z-index:1;display:block;}
+.h-name{font-size:1rem;color:var(--td);font-weight:600;letter-spacing:.06em;position:relative;z-index:1;display:block;margin-bottom:.3rem;}
+.h-desc{font-size:.75rem;color:var(--tl);position:relative;z-index:1;display:block;letter-spacing:.04em;}
+
+/* contact */
+#contact{text-align:center;padding-bottom:6rem;}
+.contact-box{max-width:480px;margin:0 auto;background:rgba(255,255,255,.72);border:1px solid var(--pkl);border-radius:28px;padding:3rem 2.5rem;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(199,91,138,.1);}
+.c-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--pk),var(--pkm));display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 1.5rem;box-shadow:0 8px 25px rgba(199,91,138,.35);}
+.c-name{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--td);margin-bottom:.3rem;}
+.c-desc{font-size:.82rem;color:var(--tl);margin-bottom:2rem;letter-spacing:.08em;}
+.wechat-btn{display:inline-flex;align-items:center;gap:.7rem;background:linear-gradient(135deg,var(--pk),var(--pkm));color:#fff;padding:.9rem 2rem;border-radius:100px;font-size:.92rem;letter-spacing:.08em;box-shadow:0 8px 25px rgba(199,91,138,.4);cursor:pointer;transition:transform .2s,box-shadow .2s;border:none;}
+.wechat-btn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(199,91,138,.5);}
+.copy-tip{margin-top:.7rem;font-size:.7rem;color:var(--tl);letter-spacing:.06em;}
+
+footer{text-align:center;padding:2rem;font-size:.72rem;color:var(--tl);letter-spacing:.1em;border-top:1px solid var(--pkl);}
+
+/* fade-in */
+.fi{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:600px){
+  .about-grid{grid-template-columns:1fr;}
+  .lyric-grid{grid-template-columns:1fr;}
+  .contact-box{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="notes" id="notes"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="badge">✦ Welcome to My World ✦</div>
+  <h1 class="hero-name">27in.</h1>
+  <p class="hero-sub">熬夜冠军认证官 &nbsp;·&nbsp; 罗曼城向导</p>
+  <blockquote class="hero-q">清醒自持，温柔且疏离。</blockquote>
+  <div class="hero-tags">
+    <span class="tag">🏔️ 山野向往者</span>
+    <span class="tag">🌙 深夜守护神</span>
+    <span class="tag">🎵 音乐漫游者</span>
+    <span class="tag">📸 光影捕捉者</span>
+    <span class="tag">📚 故事收藏家</span>
+    <span class="tag">🔍 逻辑控</span>
+  </div>
+  <div class="scroll-hint"><span>↓</span>向下探索</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 关于我 -->
+<section class="sec" id="about">
+  <p class="sec-label fi">About Me</p>
+  <h2 class="sec-title fi">关于我</h2>
+  <div class="about-grid">
+    <div class="about-card fi"><div class="ic">🧠</div><h3>逻辑 × 规则</h3><p>擅长在复杂的规则中找到秩序与美感，用理性构建清晰的世界。</p></div>
+    <div class="about-card fi"><div class="ic">🏕️</div><h3>心向山野</h3><p>城市的喧嚣是过客，山川与旷野才是归处。向往自由，喜欢站在高处吹风。</p></div>
+    <div class="about-card fi"><div class="ic">🌙</div><h3>深夜哲学家</h3><p>夜晚最清醒，思维在黑暗里格外活跃。熬夜是与自己最诚实的对话时间。</p></div>
+    <div class="about-card fi"><div class="ic">💫</div><h3>温柔疏离</h3><p>不冷漠，只是保持着恰当的距离感。清醒地看世界，温柔地对待喜欢的事。</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 罗曼城 -->
+<section id="romantic">
+  <div class="roman-wrap">
+    <p class="sec-label fi">Wang Sulong · Roman City</p>
+    <div class="roman-big fi">罗 曼 城</div>
+    <div class="roman-en fi">R O M A N &nbsp; C I T Y</div>
+    <p class="roman-desc fi">这座城市里住着所有关于浪漫的想象<br/>作为向导，我带你穿过每一条有故事的街道</p>
+    <div class="lyric-grid">
+      <div class="lyric-card fi">
+        <p>爱过了几年才能停<br/>雨下了几天才能晴<br/>我没有伤心<br/>眼泪只是刚好而已</p>
+        <div class="lyric-src">— 汪苏泷《晴》</div>
+      </div>
+      <div class="lyric-card fi">
+        <p>有些歌太触景伤情<br/>却还是舍不得暂停<br/>窗外已放晴<br/>我的爱怎么停</p>
+        <div class="lyric-src">— 汪苏泷《晴》</div>
+      </div>
+      <div class="lyric-card fi">
+        <p>我朝着最神秘的眼睛<br/>要走过最曲折的轨迹<br/>去发现爱你的可能性<br/>爱是道最深奥的问题</p>
+        <div class="lyric-src">— 汪苏泷《问你一个人类梦寐以求的深奥问题》</div>
+      </div>
+      <div class="lyric-card fi">
+        <p>我不管全世界的怀疑<br/>去分析永恒的银河系<br/>要证明爱其实有源起<br/>我和你在纠缠的原因</p>
+        <div class="lyric-src">— 汪苏泷《问你一个人类梦寐以求的深奥问题》</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 喜欢的事 -->
+<section class="sec" id="hobbies">
+  <p class="sec-label fi">Interests</p>
+  <h2 class="sec-title fi">喜欢的事</h2>
+  <div class="hobby-grid">
+    <a class="hobby-entry fi" href="travel.html">
+      <span class="h-icon">🗺️</span>
+      <span class="h-name">旅行足迹</span>
+      <span class="h-desc">走过的城市与风景</span>
+    </a>
+    <a class="hobby-entry fi" href="photo.html">
+      <span class="h-icon">📷</span>
+      <span class="h-name">摄影</span>
+      <span class="h-desc">光与影的故事</span>
+    </a>
+    <a class="hobby-entry fi" href="novels.html">
+      <span class="h-icon">📖</span>
+      <span class="h-name">小说书单</span>
+      <span class="h-desc">那些陪我的故事</span>
+    </a>
+    <a class="hobby-entry fi" href="shows.html">
+      <span class="h-icon">🎬</span>
+      <span class="h-name">综艺收藏</span>
+      <span class="h-desc">笑与泪的瞬间</span>
+    </a>
+    <a class="hobby-entry fi" href="cat.html">
+      <span class="h-icon">🐱</span>
+      <span class="h-name">我的猫</span>
+      <span class="h-desc">软乎乎的小确幸</span>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 联系 -->
+<section class="sec" id="contact">
+  <p class="sec-label fi">Contact</p>
+  <h2 class="sec-title fi" style="text-align:center;">找到我</h2>
+  <div class="contact-box fi">
+    <div class="c-avatar">🌸</div>
+    <div class="c-name">27in.</div>
+    <div class="c-desc">罗曼城向导 · 熬夜冠军认证官</div>
+    <button class="wechat-btn" onclick="copyWechat()">
+      <span>💬</span><span>微信：ER_416</span>
+    </button>
+    <div class="copy-tip" id="copyTip">点击复制微信号</div>
+  </div>
+</section>
+
+<footer>Made with 🩷 &nbsp;·&nbsp; 27in. &nbsp;·&nbsp; <em>清醒自持，温柔且疏离</em></footer>
+
+<script>
+const se=document.getElementById('stars');
+for(let i=0;i<55;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*4+2;s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${Math.random()*4+3}s;--dl:${Math.random()*6}s;`;se.appendChild(s);}
+const ne=document.getElementById('notes');
+['♩','♪','♫','♬','🎵','🎶'].forEach((c,i)=>{for(let j=0;j<2;j++){const n=document.createElement('div');n.className='note';n.textContent=c;n.style.cssText=`left:${Math.random()*100}%;bottom:-5%;--d2:${Math.random()*10+12}s;--dl2:${Math.random()*16}s;font-size:${Math.random()*.8+.8}rem;`;ne.appendChild(n);}});
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.12});
+document.querySelectorAll('.fi').forEach(el=>ob.observe(el));
+function copyWechat(){navigator.clipboard.writeText('ER_416').then(()=>{const t=document.getElementById('copyTip');t.textContent='✓ 已复制！';t.style.color='var(--pk)';setTimeout(()=>{t.textContent='点击复制微信号';t.style.color='';},2000);});}
+// 点击子页面入口时保存滚动位置
+document.querySelectorAll('.hobby-entry').forEach(a=>{
+  a.addEventListener('click',()=>{
+    sessionStorage.setItem('indexScroll', window.scrollY);
+  });
+});
+// 从子页面返回时恢复滚动位置
+const savedPos = sessionStorage.getItem('restoreScroll');
+if(savedPos){
+  sessionStorage.removeItem('restoreScroll');
+  // 等页面渲染完再跳
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{ window.scrollTo({top:parseInt(savedPos),behavior:'instant'}); }, 60);
+  });
+}
+</script>
+</body>
+</html>
